@@ -1,0 +1,65 @@
+-- ==============================================================================
+-- BỘ 16 CÔNG THỨC DAX COPY-PASTE NHANH VÀO POWER BI DESKTOP
+-- Sinh viên: Bùi Tấn Thông (2001210999) - Lớp 14DHTH09
+-- ==============================================================================
+
+-- BƯỚC 1: TẠO BẢNG CHỨA MEASURE (Click Home -> Enter Data -> Đặt tên: _Measures -> Load)
+
+-- NHÓM 1: 8 MEASURE CƠ BẢN (DA-BTT-31)
+-- ------------------------------------------------------------------------------
+Total Sync Runs = COUNTROWS(Fact_SyncRuns)
+
+Success Runs = CALCULATE(COUNTROWS(Fact_SyncRuns), Fact_SyncRuns[status] = "SUCCESS")
+
+Failed Runs = CALCULATE(COUNTROWS(Fact_SyncRuns), Fact_SyncRuns[status] = "FAILED" || Fact_SyncRuns[has_error] = TRUE())
+
+Success Rate Pct = DIVIDE([Success Runs], [Total Sync Runs], 0) * 100
+
+Failure Rate Pct = DIVIDE([Failed Runs], [Total Sync Runs], 0) * 100
+
+Distinct Correlations = DISTINCTCOUNT(Fact_SyncRuns[correlation_key])
+
+Avg Duration Sec = AVERAGE(Fact_SyncRuns[duration_seconds])
+
+Throughput Rec Per Sec = 
+VAR TotalDuration = SUM(Fact_SyncRuns[duration_seconds])
+VAR TotalRecords = [Total Sync Runs]
+RETURN
+    DIVIDE(TotalRecords, TotalDuration, 0)
+
+
+-- NHÓM 2: 4 MEASURE THỜI GIAN TIME INTELLIGENCE (DA-BTT-32)
+-- ------------------------------------------------------------------------------
+MTD Sync Runs = TOTALMTD([Total Sync Runs], Dim_Date[full_date])
+
+PM Sync Runs = CALCULATE([Total Sync Runs], PREVIOUSMONTH(Dim_Date[full_date]))
+
+MoM Growth Pct = 
+VAR CurrentRuns = [Total Sync Runs]
+VAR PrevRuns = [PM Sync Runs]
+RETURN
+    DIVIDE(CurrentRuns - PrevRuns, PrevRuns, 0) * 100
+
+Rolling 7D Avg Duration = 
+AVERAGEX(
+    DATESINPERIOD(Dim_Date[full_date], LASTDATE(Dim_Date[full_date]), -7, DAY),
+    [Avg Duration Sec]
+)
+
+
+-- NHÓM 3: 4 MEASURE XẾP HẠNG VÀ ĐỘ LỆCH SLA (DA-BTT-33)
+-- ------------------------------------------------------------------------------
+Rank Object By Duration = 
+RANKX(ALL(Dim_Object[object_code]), [Avg Duration Sec], , DESC, Dense)
+
+Duration Variance vs SLA = 
+VAR SLA_Target = 1.0
+RETURN
+    [Avg Duration Sec] - SLA_Target
+
+Pct Variance vs SLA = 
+VAR SLA_Target = 1.0
+RETURN
+    DIVIDE([Avg Duration Sec] - SLA_Target, SLA_Target, 0) * 100
+
+Total Discrepancies = COUNTROWS(Fact_Reconciliation)

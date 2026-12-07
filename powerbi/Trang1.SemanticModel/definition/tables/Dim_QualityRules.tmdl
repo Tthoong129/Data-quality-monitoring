@@ -1,0 +1,91 @@
+table Dim_QualityRules
+	lineageTag: 25da4cd5-6fe2-495e-ab1f-58b6669afdd0
+
+	column 'Mã Rule'
+		dataType: string
+		lineageTag: f624d581-3d17-4b06-85cd-537f7d76b169
+		summarizeBy: none
+		sourceColumn: Mã Rule
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tên Quy Tắc'
+		dataType: string
+		lineageTag: 20ba821f-0294-4faf-990e-11a49cae8a0e
+		summarizeBy: none
+		sourceColumn: Tên Quy Tắc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nhóm
+		dataType: string
+		lineageTag: ee6b5615-383d-4891-bf38-87cae82654f7
+		summarizeBy: none
+		sourceColumn: Nhóm
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bảng
+		dataType: string
+		lineageTag: 06f7f5a7-fa68-4b2e-98a0-9a978d7b7716
+		summarizeBy: none
+		sourceColumn: Bảng
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mức Độ'
+		dataType: string
+		lineageTag: 19e22fae-e60b-4ac8-b42d-ac343f6a3a1c
+		summarizeBy: none
+		sourceColumn: Mức Độ
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tổng Kiểm Tra'
+		dataType: int64
+		formatString: 0
+		lineageTag: 94299e33-c6e7-4a5f-aeac-980064adf5dc
+		summarizeBy: sum
+		sourceColumn: Tổng Kiểm Tra
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Số Vi Phạm'
+		dataType: int64
+		formatString: 0
+		lineageTag: e8af5eee-e8ce-4e32-82fb-590a0411c245
+		summarizeBy: sum
+		sourceColumn: Số Vi Phạm
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tỷ Lệ Đạt (%)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ae9b2d2-5fad-4115-9666-906e5a6d23af
+		summarizeBy: sum
+		sourceColumn: Tỷ Lệ Đạt (%)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Trạng Thái'
+		dataType: string
+		lineageTag: ff1f226f-6375-45b6-84d1-752b7ffc790a
+		summarizeBy: none
+		sourceColumn: Trạng Thái
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_QualityRules = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\ThucTap\project\data\PowerBI_Control_Tower_Dataset.xlsx"), null, true),
+				    Dim_QualityRules_Sheet = Source{[Item="Dim_QualityRules",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Dim_QualityRules_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Mã Rule", type text}, {"Tên Quy Tắc", type text}, {"Nhóm", type text}, {"Bảng", type text}, {"Mức Độ", type text}, {"Tổng Kiểm Tra", Int64.Type}, {"Số Vi Phạm", Int64.Type}, {"Tỷ Lệ Đạt (%)", Int64.Type}, {"Trạng Thái", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

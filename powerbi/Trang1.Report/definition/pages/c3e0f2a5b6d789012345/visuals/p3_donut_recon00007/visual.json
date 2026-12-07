@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "p3_donut_recon00007",
+  "position": {
+    "x": 1100,
+    "y": 245,
+    "z": 6000,
+    "height": 385,
+    "width": 790,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Reconciliation"
+                    }
+                  },
+                  "Property": "mismatch_type"
+                }
+              },
+              "queryRef": "Fact_Reconciliation.mismatch_type",
+              "nativeQueryRef": "mismatch_type",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Discrepancies"
+                }
+              },
+              "queryRef": "_Measures.Total Discrepancies",
+              "nativeQueryRef": "Total Discrepancies"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

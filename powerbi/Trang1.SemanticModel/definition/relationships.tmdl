@@ -1,0 +1,25 @@
+relationship AutoDetected_bf799d32-a7c7-4de1-9149-cc9373d3462f
+	fromColumn: Fact_SyncRuns.date_key
+	toColumn: Dim_Date.date_key
+
+relationship AutoDetected_64eee33e-b75e-450d-bbd0-b96424dbc76b
+	fromColumn: Fact_Reconciliation.object_key
+	toColumn: Dim_Object.object_key
+
+relationship AutoDetected_ce6818ff-d064-4555-9c6d-80a0004c0669
+	fromColumn: Fact_SyncRuns.object_key
+	toColumn: Dim_Object.object_key
+
+relationship AutoDetected_5a456ffd-7a04-4c60-b99f-bed1d902c7d9
+	fromColumn: Fact_SyncRuns.source_key
+	toColumn: Dim_SourceSystem.source_key
+
+relationship AutoDetected_c825e531-5007-4d49-9000-99800c64193f
+	fromColumn: Sync_Steps.run_key
+	toColumn: Fact_SyncRuns.run_key
+
+relationship 0959c046-e431-4eec-93f3-3be86ee92cae
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Date.full_date
+	toColumn: LocalDateTable_96c4f750-e945-47da-8679-f38dbd06f828.Date
+

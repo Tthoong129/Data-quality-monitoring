@@ -1,0 +1,134 @@
+table Fact_SyncRuns
+	lineageTag: d9484556-9a2b-48de-b967-0f5c8bb19443
+
+	column run_key
+		dataType: string
+		lineageTag: 045a6569-5807-4262-919b-3181a4ce529a
+		summarizeBy: none
+		sourceColumn: run_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bb68c30-2b85-481f-af05-c8d86e1eb400
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fa1f6b5b-9467-4e49-8bc2-108673c9661e
+		summarizeBy: none
+		sourceColumn: source_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column object_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b26fefb7-41f7-4c17-9d25-d729866426a8
+		summarizeBy: none
+		sourceColumn: object_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column correlation_key
+		dataType: string
+		lineageTag: 1e34fc7e-cb67-4b0a-8e97-0a335a13529a
+		summarizeBy: none
+		sourceColumn: correlation_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 3d159172-5292-423a-a96c-331d6c24c771
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_seconds
+		dataType: double
+		lineageTag: 42a48118-93e8-4f64-bd2e-c37dde3db45f
+		summarizeBy: sum
+		sourceColumn: duration_seconds
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column has_error
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dbeaaf9d-62ba-4d63-ae55-59dcc9487c73
+		summarizeBy: none
+		sourceColumn: has_error
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_success
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fa80499-c929-400f-a593-11c0c7e3b4eb
+		summarizeBy: sum
+		sourceColumn: is_success
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_failure
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e946e4c-275f-461b-ba4c-44075cdf9550
+		summarizeBy: sum
+		sourceColumn: is_failure
+
+		annotation SummarizationSetBy = Automatic
+
+	column queue_latency_sec
+		dataType: double
+		lineageTag: 55934b6a-a186-4764-8edd-a05bea86fbf0
+		summarizeBy: sum
+		sourceColumn: queue_latency_sec
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column started_at
+		dataType: double
+		lineageTag: f9b7f491-e077-4e07-be9b-859ba5363d56
+		summarizeBy: sum
+		sourceColumn: started_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ended_at
+		dataType: double
+		lineageTag: c5cce13a-7b23-47da-86d6-be70760bbfb9
+		summarizeBy: sum
+		sourceColumn: ended_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_SyncRuns = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\ThucTap\project\data\PowerBI_Control_Tower_Dataset.xlsx"), null, true),
+				    Fact_SyncRuns_Sheet = Source{[Item="Fact_SyncRuns",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Fact_SyncRuns_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"run_key", type text}, {"date_key", Int64.Type}, {"source_key", Int64.Type}, {"object_key", Int64.Type}, {"correlation_key", type text}, {"status", type text}, {"duration_seconds", type number}, {"has_error", type logical}, {"is_success", Int64.Type}, {"is_failure", Int64.Type}, {"queue_latency_sec", type number}, {"started_at", type number}, {"ended_at", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
