@@ -1,0 +1,7 @@
+﻿object_key,object_code,object_name,domain_group
+1,EMPLOYEE,Nhân sự vận hành,Identity Domain
+2,PROFILE,Hồ sơ người dùng,Identity Domain
+3,PROJECT,Dự án đào tạo / phát triển,Project Domain
+4,PROJECT_MEMBER,Thành viên dự án,Project Domain
+5,TASK,Công việc & Nhiệm vụ,Project Domain
+6,USER,Người dùng hệ thống,Identity Domain

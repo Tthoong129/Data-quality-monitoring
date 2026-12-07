@@ -1,0 +1,3 @@
+﻿source_system,total_runs,avg_duration,median_duration,max_duration,success_rate
+EOS,1054,0.42324307874762807,0.3843915,1.289917,99.90512333965845
+ETS,77,0.9845245064935064,0.918182,1.921511,100.0
