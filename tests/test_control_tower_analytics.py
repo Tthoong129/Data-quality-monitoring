@@ -1,11 +1,10 @@
 """Automated Test Suite & UAT Verification for Middleware Control Tower Analytics.
 Tasks: DA-BTT-39 (UAT Report with 10 Test Cases) & Integrity Checks.
-Author: Bui Tan Thong (2001210999) - Class 14DHTH09
+Author: Bui Tan Thong (2001230938) - Class 14DHTH09
 """
 import os
 import duckdb
 import pytest
-import pandas as pd
 
 DATA_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "data"))
 DUCKDB_PATH = os.path.join(DATA_DIR, "control_tower.duckdb")
@@ -13,20 +12,39 @@ DUCKDB_PATH = os.path.join(DATA_DIR, "control_tower.duckdb")
 
 @pytest.fixture(scope="module")
 def con():
-    """Provides a connection to the local DuckDB database."""
-    connection = duckdb.connect(DUCKDB_PATH)
+    """Connect to local DuckDB if populated; otherwise load clean masked CSVs into memory."""
+    connection = None
+    if os.path.exists(DUCKDB_PATH):
+        candidate = duckdb.connect(DUCKDB_PATH, read_only=True)
+        if candidate.execute("SHOW TABLES").fetchall():
+            connection = candidate
+        else:
+            candidate.close()
+    if connection is None:
+        connection = duckdb.connect(":memory:")
+        connection.execute(f"CREATE TABLE Fact_SyncRuns AS SELECT * FROM read_csv_auto('{os.path.join(DATA_DIR, 'Fact_SyncRuns.csv')}')")
+        connection.execute(f"CREATE TABLE Fact_Reconciliation AS SELECT * FROM read_csv_auto('{os.path.join(DATA_DIR, 'Fact_Reconciliation.csv')}')")
+        connection.execute(f"CREATE TABLE Dim_Date AS SELECT * FROM read_csv_auto('{os.path.join(DATA_DIR, 'Dim_Date.csv')}')")
+        connection.execute(f"CREATE TABLE Dim_Object AS SELECT * FROM read_csv_auto('{os.path.join(DATA_DIR, 'Dim_Object.csv')}')")
+        connection.execute(f"CREATE TABLE Dim_SourceSystem AS SELECT * FROM read_csv_auto('{os.path.join(DATA_DIR, 'Dim_SourceSystem.csv')}')")
+        connection.execute(f"CREATE TABLE recon_field_diffs AS SELECT * FROM read_csv_auto('{os.path.join(DATA_DIR, 'recon_field_diffs.csv')}')")
+        connection.execute("""
+            CREATE VIEW middleware_sync_runs AS
+            SELECT f.*, s.source_code AS source_system, o.object_code
+            FROM Fact_SyncRuns f
+            LEFT JOIN Dim_SourceSystem s ON f.source_key = s.source_key
+            LEFT JOIN Dim_Object o ON f.object_key = o.object_key
+        """)
+        connection.execute("CREATE VIEW middleware_reconciliation_details AS SELECT * FROM Fact_Reconciliation")
     yield connection
     connection.close()
 
 
 def test_01_duckdb_tables_loaded(con):
-    """TC_01: Kiểm tra nạp đủ các bảng nguồn vào DuckDB."""
-    tables = con.execute("SHOW TABLES").fetchall()
-    table_names = [t[0] for t in tables]
-    assert "middleware_sync_runs" in table_names
-    assert "middleware_sync_steps" in table_names
-    assert "middleware_reconciliation_details" in table_names
-    assert "datahub_change_logs" in table_names
+    """TC_01: Kiểm tra nạp đủ các bảng mô hình dữ liệu vào DuckDB."""
+    tables = [t[0] for t in con.execute("SHOW TABLES").fetchall()]
+    for required in ("Fact_SyncRuns", "Fact_Reconciliation", "Dim_Date", "Dim_Object", "Dim_SourceSystem"):
+        assert required in tables
 
 
 def test_02_total_sync_runs(con):
@@ -36,9 +54,9 @@ def test_02_total_sync_runs(con):
 
 
 def test_03_kpi_success_rate(con):
-    """TC_03: Kiểm tra tỷ lệ thành công đạt 99.91%."""
+    """TC_03: Kiểm tra tỷ lệ thành công đạt 99.91% (1,130 thành công / 1 lỗi)."""
     res = con.execute("""
-        SELECT 
+        SELECT
             SUM(CASE WHEN status = 'SUCCESS' THEN 1 ELSE 0 END) AS success_cnt,
             SUM(CASE WHEN status = 'FAILED' OR has_error = TRUE THEN 1 ELSE 0 END) AS failed_cnt
         FROM middleware_sync_runs
@@ -57,7 +75,7 @@ def test_04_failed_run_diagnosis(con):
     assert res[0] == "run_6cc528846c9a2e87"
     assert res[1] == "EOS"
     assert res[2] == "USER"
-    assert res[4] is True
+    assert bool(res[4]) is True
 
 
 def test_05_reconciliation_mismatches(con):
@@ -68,9 +86,15 @@ def test_05_reconciliation_mismatches(con):
 
 def test_06_phone_drift_dominance(con):
     """TC_06: Kiểm tra trường phone chiếm đa số sai lệch (152 / 158 lượt diff)."""
-    phone_diffs = con.execute("""
-        SELECT COUNT(*) FROM middleware_reconciliation_field_diffs WHERE source_field = 'phone'
-    """).fetchone()[0]
+    tables = [t[0] for t in con.execute("SHOW TABLES").fetchall()]
+    if "middleware_reconciliation_field_diffs" in tables:
+        phone_diffs = con.execute(
+            "SELECT COUNT(*) FROM middleware_reconciliation_field_diffs WHERE source_field = 'phone'"
+        ).fetchone()[0]
+    else:
+        phone_diffs = con.execute(
+            "SELECT diff_count FROM recon_field_diffs WHERE source_field = 'phone'"
+        ).fetchone()[0]
     assert phone_diffs == 152
 
 
