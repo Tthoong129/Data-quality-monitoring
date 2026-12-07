@@ -1,0 +1,49 @@
+# Python & Test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Raw / Private datasets (PII protection) & local binary DBs
+data/Private_DATA/
+data/training_data_datahub/
+data/training_data_middleware/
+data/*.duckdb
+data/*.duckdb.wal
+data/*.sqlite
+data/*.db
+logs/
+
+# Personal reports, templates, signed scans & Power BI backups
+2001230914_NguyenTatThang_14DHTH04.pptx
+2001230938_BuiTanThong_14DHTH09.pdf
+docs/*.docx
+docs/BAO_CAO_THUC_TAP_BUI_TAN_THONG.pptx
+powerbi/Trang1.Report.BACKUP/
+reports/word_screenshots/
+tasks/
+
+# One-off local document/formatting helper scripts
+scripts/inspect_*.py
+scripts/patch_*.py
+scripts/fix_*.py
+scripts/read_*.py
+scripts/check_*.py
+scripts/*_evaluation_form.py
+scripts/build_btt_perfect_report.py
+scripts/build_defense_pptx.py
+scripts/build_huit_template_pptx.py
+scripts/generate_docx_report.py
+scripts/generate_power_query_figure.py
+scripts/update_clean_tables.py
+scripts/master_beautify_pbi.py
+scripts/pro_upgrade_pbi.py
+scripts/upgrade_pbip_report.py
+scripts/create_remaining_pbip_pages.py
+scripts/update_tmdl_and_report.py
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+~$*
