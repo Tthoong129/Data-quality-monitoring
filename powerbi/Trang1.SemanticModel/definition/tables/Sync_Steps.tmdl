@@ -1,0 +1,86 @@
+table Sync_Steps
+	lineageTag: 933bd145-df4a-4bce-a30e-63a943e7bfc6
+
+	column step_key
+		dataType: string
+		lineageTag: 07e81b8c-cb94-4ab4-a9df-cbbc29bfe066
+		summarizeBy: none
+		sourceColumn: step_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column run_key
+		dataType: string
+		lineageTag: 88d888bd-35fa-419e-8c3b-79a792bb662d
+		summarizeBy: none
+		sourceColumn: run_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: b857ce16-c82f-4429-a336-fe2bb0509bc4
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 1ee72d69-0f22-4b40-ad25-a068f3d5e841
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column started_at
+		dataType: double
+		lineageTag: ef3e4fe8-7bae-4130-8308-978c852e6867
+		summarizeBy: sum
+		sourceColumn: started_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ended_at
+		dataType: double
+		lineageTag: ef62fb0b-2201-4770-a309-25e47ee17d40
+		summarizeBy: sum
+		sourceColumn: ended_at
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column duration_ms
+		dataType: int64
+		formatString: 0
+		lineageTag: 547018fd-716c-49c9-bb76-2fe020ca3ef2
+		summarizeBy: sum
+		sourceColumn: duration_ms
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_error
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4fc272c3-bb56-458f-85d3-a6409831545e
+		summarizeBy: none
+		sourceColumn: has_error
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sync_Steps = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\ThucTap\project\data\PowerBI_Control_Tower_Dataset.xlsx"), null, true),
+				    Sync_Steps_Sheet = Source{[Item="Sync_Steps",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sync_Steps_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"step_key", type text}, {"run_key", type text}, {"name", type text}, {"status", type text}, {"started_at", type number}, {"ended_at", type number}, {"duration_ms", Int64.Type}, {"has_error", type logical}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

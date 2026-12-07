@@ -1,0 +1,185 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "p2_table_runs0000008",
+  "position": {
+    "x": 30,
+    "y": 250,
+    "z": 7000,
+    "height": 800,
+    "width": 1050,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_SyncRuns"
+                    }
+                  },
+                  "Property": "run_key"
+                }
+              },
+              "queryRef": "Fact_SyncRuns.run_key",
+              "nativeQueryRef": "run_key"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_SyncRuns"
+                    }
+                  },
+                  "Property": "correlation_key"
+                }
+              },
+              "queryRef": "Fact_SyncRuns.correlation_key",
+              "nativeQueryRef": "correlation_key"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_SyncRuns"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "Fact_SyncRuns.status",
+              "nativeQueryRef": "status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_SyncRuns"
+                    }
+                  },
+                  "Property": "duration_seconds"
+                }
+              },
+              "queryRef": "Fact_SyncRuns.duration_seconds",
+              "nativeQueryRef": "duration_seconds"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_SyncRuns"
+                    }
+                  },
+                  "Property": "queue_latency_sec"
+                }
+              },
+              "queryRef": "Fact_SyncRuns.queue_latency_sec",
+              "nativeQueryRef": "queue_latency_sec"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fact_SyncRuns"
+                  }
+                },
+                "Property": "run_key"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6099f969f5d9fab46127",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_SyncRuns"
+              }
+            },
+            "Property": "run_key"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a54e60f95bfd4e624169",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_SyncRuns"
+              }
+            },
+            "Property": "correlation_key"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "88643f454d71c9d1f2d1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_SyncRuns"
+              }
+            },
+            "Property": "status"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d6de0f725a81d5ccae30",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_SyncRuns"
+              }
+            },
+            "Property": "duration_seconds"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2e6ec9a8519e8e37800f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_SyncRuns"
+              }
+            },
+            "Property": "queue_latency_sec"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

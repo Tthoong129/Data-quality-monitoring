@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "p3_table_recon000008",
+  "position": {
+    "x": 1100,
+    "y": 645,
+    "z": 7000,
+    "height": 405,
+    "width": 790,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Reconciliation"
+                    }
+                  },
+                  "Property": "detail_key"
+                }
+              },
+              "queryRef": "Fact_Reconciliation.detail_key",
+              "nativeQueryRef": "detail_key"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Reconciliation"
+                    }
+                  },
+                  "Property": "recon_run_key"
+                }
+              },
+              "queryRef": "Fact_Reconciliation.recon_run_key",
+              "nativeQueryRef": "recon_run_key"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Reconciliation"
+                    }
+                  },
+                  "Property": "mismatch_type"
+                }
+              },
+              "queryRef": "Fact_Reconciliation.mismatch_type",
+              "nativeQueryRef": "mismatch_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Reconciliation"
+                    }
+                  },
+                  "Property": "diff_field_count"
+                }
+              },
+              "queryRef": "Fact_Reconciliation.diff_field_count",
+              "nativeQueryRef": "diff_field_count"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

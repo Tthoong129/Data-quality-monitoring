@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Trang1"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "54d82e1b-cd8c-4e62-95ce-004c9a50771a"
+  }
+}

@@ -1,0 +1,49 @@
+table Dim_Object
+	lineageTag: cd75422e-0b88-4fd0-98f4-e8c8749a5f95
+
+	column object_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cb6c010-dbe1-4cd6-8769-7e7c7490838a
+		summarizeBy: none
+		sourceColumn: object_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column object_code
+		dataType: string
+		lineageTag: fec0cf7b-5563-42cd-9659-d901ee57b7c2
+		summarizeBy: none
+		sourceColumn: object_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column object_name
+		dataType: string
+		lineageTag: 19ef03f8-6ce9-45a3-9eae-2465a774a1f4
+		summarizeBy: none
+		sourceColumn: object_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column domain_group
+		dataType: string
+		lineageTag: a5a279e6-b478-401b-abd2-83416f936e70
+		summarizeBy: none
+		sourceColumn: domain_group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Object = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("D:\ThucTap\project\data\PowerBI_Control_Tower_Dataset.xlsx"), null, true),
+				    Dim_Object_Sheet = Source{[Item="Dim_Object",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Dim_Object_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"object_key", Int64.Type}, {"object_code", type text}, {"object_name", type text}, {"domain_group", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

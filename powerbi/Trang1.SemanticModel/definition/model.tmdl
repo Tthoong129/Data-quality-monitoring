@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim_Date","Dim_Object","Dim_QualityRules","Dim_SourceSystem","Fact_Reconciliation","Fact_SyncRuns","Sync_Steps","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Date
+ref table Dim_Object
+ref table Dim_QualityRules
+ref table Dim_SourceSystem
+ref table Fact_Reconciliation
+ref table Fact_SyncRuns
+ref table Sync_Steps
+ref table _Measures
+ref table DateTableTemplate_c24622ba-c45d-4955-bced-e3b2aabc15cc
+ref table LocalDateTable_96c4f750-e945-47da-8679-f38dbd06f828
+
+ref cultureInfo en-US
+

@@ -1,0 +1,196 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "p3_table_rules000006",
+  "position": {
+    "x": 30,
+    "y": 245,
+    "z": 5000,
+    "height": 805,
+    "width": 1050,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_QualityRules"
+                    }
+                  },
+                  "Property": "Mã Rule"
+                }
+              },
+              "queryRef": "Dim_QualityRules.Mã Rule",
+              "nativeQueryRef": "Mã Rule"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_QualityRules"
+                    }
+                  },
+                  "Property": "Tên Quy Tắc"
+                }
+              },
+              "queryRef": "Dim_QualityRules.Tên Quy Tắc",
+              "nativeQueryRef": "Tên Quy Tắc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_QualityRules"
+                    }
+                  },
+                  "Property": "Nhóm"
+                }
+              },
+              "queryRef": "Dim_QualityRules.Nhóm",
+              "nativeQueryRef": "Nhóm"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_QualityRules"
+                    }
+                  },
+                  "Property": "Mức Độ"
+                }
+              },
+              "queryRef": "Dim_QualityRules.Mức Độ",
+              "nativeQueryRef": "Mức Độ"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_QualityRules"
+                    }
+                  },
+                  "Property": "Tỷ Lệ Đạt (%)"
+                }
+              },
+              "queryRef": "Dim_QualityRules.Tỷ Lệ Đạt (%)",
+              "nativeQueryRef": "Tỷ Lệ Đạt (%)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_QualityRules"
+                    }
+                  },
+                  "Property": "Trạng Thái"
+                }
+              },
+              "queryRef": "Dim_QualityRules.Trạng Thái",
+              "nativeQueryRef": "Trạng Thái"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6b926c5a4a47ba211b63",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_QualityRules"
+              }
+            },
+            "Property": "Mã Rule"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9cb61759a2b0011d32ba",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_QualityRules"
+              }
+            },
+            "Property": "Tên Quy Tắc"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f0d5d84940003759b731",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_QualityRules"
+              }
+            },
+            "Property": "Nhóm"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "174d26abb51170b29031",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_QualityRules"
+              }
+            },
+            "Property": "Mức Độ"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "47feddd0a07ac8d54ec8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_QualityRules"
+              }
+            },
+            "Property": "Tỷ Lệ Đạt (%)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "bc7c28e4d82aa4806a4b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_QualityRules"
+              }
+            },
+            "Property": "Trạng Thái"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

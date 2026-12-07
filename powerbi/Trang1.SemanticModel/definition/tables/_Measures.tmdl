@@ -1,0 +1,58 @@
+table _Measures
+	lineageTag: e4f4bcfd-208a-4313-ae95-1ce25198d1f4
+
+	measure 'Total Sync Runs' = COUNTROWS(Fact_SyncRuns)
+		formatString: 0
+		lineageTag: 4fd470ba-770b-4edb-b45d-bb87c937579b
+
+	measure 'Success Runs' = CALCULATE(COUNTROWS(Fact_SyncRuns), Fact_SyncRuns[status] = "SUCCESS")
+		formatString: 0
+		lineageTag: e64e1f01-cfe6-4bb5-ae5f-e2877a91ae70
+
+	measure 'Failed Runs' = CALCULATE(COUNTROWS(Fact_SyncRuns), Fact_SyncRuns[status] = "FAILED" || Fact_SyncRuns[has_error] = TRUE())
+		formatString: 0
+		lineageTag: 91598bba-0eba-4440-b1c0-68c7f3901d69
+
+	measure 'Success Rate Pct' = DIVIDE([Success Runs], [Total Sync Runs], 0) * 100
+		lineageTag: eb6031db-5dbb-4b33-8cd4-2b3cc7fd5afd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Failure Rate Pct' = DIVIDE([Failed Runs], [Total Sync Runs], 0) * 100
+		lineageTag: ff9282cd-9f71-4617-b1fa-af64f477a5d2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Duration Sec' = AVERAGE(Fact_SyncRuns[duration_seconds])
+		lineageTag: 10eaa652-e74f-439f-9da3-f10625a8c82f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Throughput Rec Per Sec' = DIVIDE([Total Sync Runs], SUM(Fact_SyncRuns[duration_seconds]), 0)
+		lineageTag: bb38a238-5a25-417f-8ef4-ea38f1a7654d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Discrepancies' = COUNTROWS(Fact_Reconciliation)
+		formatString: 0
+		lineageTag: 0e5de00b-6dbc-45ee-98e5-b95f0e343728
+
+	column Column1
+		dataType: string
+		lineageTag: aaff6083-6d86-4d57-93d1-6362954e1650
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
