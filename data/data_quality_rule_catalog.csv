@@ -1,0 +1,13 @@
+﻿Mã Rule,Tên Quy Tắc,Nhóm,Bảng,Mức Độ,Tổng Kiểm Tra,Số Vi Phạm,Tỷ Lệ Đạt (%),Trạng Thái
+QR_01,Duy nhất Khóa chính run_key,Uniqueness,middleware_sync_runs,CRITICAL,1131,0,100.0,PASSED
+QR_02,Toàn vẹn correlation_key,Completeness,middleware_sync_runs,CRITICAL,1131,0,100.0,PASSED
+QR_03,Hợp lệ Trạng thái Status,Validity,middleware_sync_runs,HIGH,1131,0,100.0,PASSED
+QR_04,Hợp lệ Ngưỡng thời gian Duration,Validity,middleware_sync_runs,HIGH,1131,0,100.0,PASSED
+QR_05,Nhất quán Thời điểm Bắt đầu và Kết thúc,Consistency,middleware_sync_runs,CRITICAL,1131,0,100.0,PASSED
+QR_06,Đồng bộ cờ lỗi has_error khi Status FAILED,Consistency,middleware_sync_runs,HIGH,1131,0,100.0,PASSED
+QR_07,Hợp lệ Tên Nguồn Hệ thống (Source System),Validity,middleware_sync_runs,MEDIUM,1131,0,100.0,PASSED
+QR_08,Đầy đủ Master Code cho Đối tượng USER,Completeness,middleware_sync_runs,MEDIUM,165,0,100.0,PASSED
+QR_09,Toàn vẹn tham chiếu Khóa ngoại Step -> Run,Uniqueness / Referencing,middleware_sync_steps,CRITICAL,3646,0,100.0,PASSED
+QR_10,Hợp lệ Thời gian Bước (duration_ms),Validity,middleware_sync_steps,MEDIUM,3646,0,100.0,PASSED
+QR_11,Nhất quán Cờ lỗi trong DataHub Sync Logs,Consistency,datahub_sync_logs,HIGH,965,0,100.0,PASSED
+QR_12,Toàn vẹn Khóa đợt đối soát (Reconciliation Key),Referencing,middleware_reconciliation_details,CRITICAL,154,0,100.0,PASSED

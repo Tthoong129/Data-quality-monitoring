@@ -1,0 +1,4 @@
+﻿source_field,target_field,diff_count,diff_pct
+phone,phone,152,96.2
+code,source_user_code,4,2.53
+fullName,full_name,2,1.27
